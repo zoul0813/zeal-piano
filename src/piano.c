@@ -11,10 +11,10 @@
 
 #include <zgdk/utils/debug.h>
 #include <zgdk/types.h>
+#include <zgdk/hud/tilemap.h>
 #include <zgdk/input/keyboard.h>
 #include <zgdk/sound/music.h>
 #include <zgdk/ascii.h>
-#include <zgdk/utils/print.h>
 #include <zgdk/sound/sounds.h>
 
 #include "assets.h"
@@ -580,15 +580,15 @@ void draw(void) {
     // 65536 - 5 bytes
     char text[7];
     sprintf(text, "L%05d", len);
-    nprint_string(&vctx, text, 6, WIDTH - 7, 11);
+    hud_tilemap_nput_s(&vctx, text, 6, WIDTH - 7, 11);
     sprintf(text, "P%05d", pos);
-    nprint_string(&vctx, text, 6, WIDTH - 7, 12);
+    hud_tilemap_nput_s(&vctx, text, 6, WIDTH - 7, 12);
     if(music_state() == T_PLAY) {
         sprintf(text, "F%05d", music_frame());
     } else {
         sprintf(text, "F%05d", frames);
     }
-    nprint_string(&vctx, text, 6, WIDTH - 7, 13);
+    hud_tilemap_nput_s(&vctx, text, 6, WIDTH - 7, 13);
 
     switch(music_state()) {
         case T_RECORD:
